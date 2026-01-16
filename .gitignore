@@ -1,0 +1,13 @@
+# 忽略所有数据和输出文件夹
+data/
+output/
+
+# 忽略特定的大文件类型
+*.npy
+*.json
+*.csv
+*.xlsx
+
+# 忽略系统和缓存
+__pycache__/
+.DS_Store

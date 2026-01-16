@@ -1,0 +1,68 @@
+# ReLand 金融产品推荐系统配置
+# ==============================
+
+# 数据路径配置
+data:
+  raw_dir: "./data/raw/"
+  processed_dir: "./data/processed/"
+  
+  # 原始数据文件名
+  cust_file: "cust_dataset.csv"
+  event_file: "event_dataset.csv"
+  product_file: "productLabels_multiSpreadsheets.xlsx"
+
+# 用户嵌入配置
+embedding:
+  dim: 96                    # 嵌入维度
+  attr_dim: 32               # 属性特征维度
+  behavior_dim: 32           # 行为特征维度
+  category_dim: 32           # 产品类别维度
+
+# 种子用户采样配置
+seed_sampling:
+  seed_ratio: 0.015          # 种子用户比例 (~1.5%)
+  min_seed_users: 5000       # 最小种子用户数
+  max_seed_users: 20000      # 最大种子用户数
+  n_clusters: 500            # K-Means聚类数
+  
+  # 采样权重
+  representativeness_weight: 0.5  # 代表性采样权重
+  importance_weight: 0.3          # 重要性采样权重
+  diversity_weight: 0.2           # 多样性采样权重
+
+# LLM配置
+llm:
+  provider: "openrouter"     # API提供商
+  model: "qwen/qwen3-14b"    # 模型名称
+  max_tokens: 500            # 最大输出token数
+  temperature: 0.7           # 温度参数
+  
+  # 批量推理配置
+  batch_size: 50             # 每批处理用户数
+  max_retries: 3             # 最大重试次数
+  retry_delay: 2             # 重试间隔(秒)
+
+# 检索配置
+retrieval:
+  method: "cosine"           # 相似度计算方法
+  top_k: 1                   # 检索最相似的k个种子用户
+
+# 推荐配置
+recommendation:
+  top_n: 5                   # 推荐产品数量
+  category_diversity: true   # 是否保证类别多样性
+  
+  # 业务规则
+  rules:
+    exclude_owned: true      # 排除已持有产品
+    check_eligibility: true  # 检查产品资格
+
+# 评估配置
+evaluation:
+  metrics: ["recall@5", "recall@10", "ndcg@5", "ndcg@10", "hit_rate"]
+  train_ratio: 0.6
+  valid_ratio: 0.2
+  test_ratio: 0.2
+
+# 随机种子
+random_state: 42
